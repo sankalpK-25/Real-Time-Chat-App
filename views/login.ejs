@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Real-Time Chat</title>
+    <link rel="stylesheet" href="/styles/auth.css">
+</head>
+<body>
+    <main class="auth-shell">
+        <section class="auth-panel">
+            <div class="brand-mark">RT</div>
+            <p class="eyebrow">Welcome back</p>
+            <h1>Login to your workspace</h1>
+            <p class="auth-copy">Open your conversations, catch unread messages, and keep chatting in real time.</p>
+
+            <% if (locals.error) { %>
+                <div class="error-note" role="alert"><%= error %></div>
+            <% } %>
+
+            <form method="post" action="/api/auth/v1/login" class="auth-form">
+                <label for="email">Email</label>
+                <input type="email" name="email" id="email" placeholder="you@example.com" value="<%= locals.values?.email || '' %>" required>
+
+                <label for="password">Password</label>
+                <input type="password" name="password" id="password" placeholder="Enter your password" required>
+
+                <button type="submit">Login</button>
+            </form>
+
+            <p class="auth-switch">New here? <a href="/api/auth/v1/register">Create an account</a></p>
+        </section>
+    </main>
+</body>
+</html>
