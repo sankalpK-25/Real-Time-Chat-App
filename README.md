@@ -1,4 +1,4 @@
-# Real-Time Chat App v1
+# Pingup
 
 A real-time chat application built with **Node.js**, **Express**, **Socket.io**, and **MongoDB**. This application enables users to communicate in real-time with features like user authentication, online user tracking, and instant messaging.
 

@@ -9,10 +9,17 @@ const validateUser = (req,res,next) => {
 
     if(!token) return res.redirect("/api/auth/v1/login");
 
-     const user = verifyUser(token);
+    let user;
+    try {
+        user = verifyUser(token);
+    } catch (err) {
+        res.clearCookie("token");
+        return res.redirect("/api/auth/v1/login");
+    }
 
     if(!user){
-        throw new Error("Invalid token!!");
+        res.clearCookie("token");
+        return res.redirect("/api/auth/v1/login");
     }
 
     req.user = user;
