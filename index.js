@@ -48,6 +48,6 @@ app.get("/", (req, res) => {
 
 app.use("/api/auth/v1", authRoute)
 
-server.listen(PORT,() => console.log(`Server is running on http://localhost:${PORT}/api/auth/v1`));
+server.listen(PORT,() => console.log(`Server is running on http://localhost:${PORT}`));
 
 export default io;
